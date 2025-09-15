@@ -1,7 +1,11 @@
 #!/bin/bash
 
+# --- Configuration ---
+GITHUB_RAW_URL="https://raw.githubusercontent.com/Alirezaghassemi/iptable-cleaner/main/install.sh"
+
 INSTALL_DIR="/opt/iptables-cleaner"
 SCRIPT_PATH="$INSTALL_DIR/iptables-cleaner.sh"
+
 
 if [[ "$(readlink -f "$0")" != "$SCRIPT_PATH" ]]; then
 
@@ -14,8 +18,21 @@ if [[ "$(readlink -f "$0")" != "$SCRIPT_PATH" ]]; then
 
     mkdir -p "$INSTALL_DIR"
 
-    cp "$(readlink -f "$0")" "$SCRIPT_PATH"
-    echo "Script copied to $SCRIPT_PATH."
+    echo "Downloading script from GitHub to $SCRIPT_PATH..."
+    if command -v curl &> /dev/null; then
+        curl -Ls "$GITHUB_RAW_URL" -o "$SCRIPT_PATH"
+    elif command -v wget &> /dev/null; then
+        wget -qO "$SCRIPT_PATH" "$GITHUB_RAW_URL"
+    else
+        echo "Error: curl or wget is required to download the script."
+        exit 1
+    fi
+
+    if [ ! -s "$SCRIPT_PATH" ]; then
+        echo "Error: Script download failed. Please check the URL in the script."
+        exit 1
+    fi
+    echo "Script successfully downloaded to $SCRIPT_PATH."
 
     chmod +x "$SCRIPT_PATH"
     echo "Script made executable."
