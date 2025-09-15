@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# V2
+# V2.1
 GITHUB_RAW_URL="https://raw.githubusercontent.com/Alirezaghassemi/iptable-cleaner/main/install.sh"
 
 INSTALL_DIR="/opt/iptables-cleaner"
@@ -40,7 +40,7 @@ if [[ "$(readlink -f "$0")" != "$SCRIPT_PATH" ]]; then
     chmod +x "$SCRIPT_PATH"
     echo "Script made executable."
 
-    CRON_COMMAND="* * * * * root $SCRIPT_PATH"
+    CRON_COMMAND="* * * * * $SCRIPT_PATH"
     CRON_COMMENT="# Iptables Cleaner Job (abuse-defender)"
 
     (crontab -l 2>/dev/null | grep -v -F "$SCRIPT_PATH") | crontab -
